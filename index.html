@@ -1,0 +1,2758 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MCO Terapi - Pusat layanan terapi profesional untuk kesehatan dan kesejahteraan Anda. Tersedia terapi pijat, tulang & sendi, relaksasi, herbal, dan pemulihan cedera.">
+    <meta name="keywords" content="MCO Terapi, terapi, pijat, relaksasi, herbal, kesehatan, tulang, sendi, cedera, Jakarta">
+    <meta name="author" content="MCO Terapi">
+    <meta property="og:title" content="MCO Terapi - Layanan Terapi Profesional">
+    <meta property="og:description" content="Pusat layanan terapi profesional untuk kesehatan dan kesejahteraan Anda">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://wa.me/6285710434188">
+    <meta name="theme-color" content="#0f172a">
+    <title>MCO Terapi - Layanan Terapi Profesional untuk Kesehatan Anda</title>
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0f172a;
+            --primary-light: #1e293b;
+            --accent: #3b82f6;
+            --accent-light: #60a5fa;
+            --accent-dark: #1d4ed8;
+            --gradient: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #1e293b 100%);
+            --gradient-accent: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            --gradient-card: linear-gradient(135deg, rgba(59,130,246,0.1), rgba(139,92,246,0.1));
+            --text: #1e293b;
+            --text-light: #64748b;
+            --text-muted: #94a3b8;
+            --bg: #ffffff;
+            --bg-alt: #f8fafc;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
+            --shadow-md: 0 6px 12px -3px rgba(0,0,0,0.1), 0 3px 6px -3px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --radius-full: 50px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .dark-mode {
+            --primary: #f8fafc;
+            --primary-light: #e2e8f0;
+            --text: #f1f5f9;
+            --text-light: #94a3b8;
+            --text-muted: #64748b;
+            --bg: #0f172a;
+            --bg-alt: #1e293b;
+            --card-bg: #1e293b;
+            --border: #334155;
+            --shadow: 0 4px 6px -1px rgba(0,0,0,0.3), 0 2px 4px -2px rgba(0,0,0,0.3);
+            --shadow-md: 0 6px 12px -3px rgba(0,0,0,0.4), 0 3px 6px -3px rgba(0,0,0,0.3);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.4), 0 4px 6px -4px rgba(0,0,0,0.3);
+            --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.4), 0 8px 10px -6px rgba(0,0,0,0.3);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.7;
+            color: var(--text);
+            background: var(--bg);
+            transition: background var(--transition), color var(--transition);
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; display: block; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-alt); }
+        ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent-dark); }
+
+        ::selection { background: var(--accent); color: white; }
+
+        /* ===== PRELOADER ===== */
+        .preloader {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 24px;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        .preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .preloader-logo {
+            width: 64px;
+            height: 64px;
+            background: var(--gradient-accent);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 800;
+            color: white;
+            animation: loaderPulse 1.2s ease-in-out infinite;
+        }
+
+        @keyframes loaderPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(59,130,246,0.4); }
+            50% { transform: scale(1.08); box-shadow: 0 0 0 20px rgba(59,130,246,0); }
+        }
+
+        .preloader-bar {
+            width: 200px;
+            height: 3px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .preloader-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--gradient-accent);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 10000;
+            padding: 18px 0;
+            transition: all var(--transition);
+        }
+
+        header.scrolled {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            padding: 10px 0;
+            box-shadow: 0 1px 0 rgba(255,255,255,0.08);
+        }
+
+        .dark-mode header.scrolled { background: rgba(15, 23, 42, 0.98); }
+
+        header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-accent);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .logo span { color: var(--accent-light); }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: rgba(255,255,255,0.8);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color var(--transition);
+            position: relative;
+            padding: 4px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-accent);
+            transition: width var(--transition);
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover { color: white; }
+        .nav-links a:hover::after { width: 100%; }
+
+        .dark-toggle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.08);
+            color: white;
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition);
+        }
+
+        .dark-toggle:hover {
+            background: rgba(255,255,255,0.18);
+            border-color: rgba(255,255,255,0.3);
+            transform: rotate(20deg) scale(1.05);
+        }
+
+        .nav-cta {
+            background: var(--gradient-accent);
+            color: white !important;
+            padding: 10px 24px !important;
+            border-radius: var(--radius-full);
+            font-weight: 600 !important;
+            box-shadow: 0 4px 15px rgba(59,130,246,0.3);
+        }
+
+        .nav-cta::after { display: none !important; }
+        .nav-cta:hover { transform: translateY(-2px) !important; box-shadow: 0 6px 20px rgba(59,130,246,0.45) !important; }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px;
+            z-index: 10002;
+        }
+
+        .dark-toggle {
+            position: relative;
+            z-index: 10002;
+        }
+
+        .hamburger span {
+            width: 28px;
+            height: 2.5px;
+            background: white;
+            border-radius: 2px;
+            transition: all 0.35s ease;
+        }
+
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-canvas {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 50%, rgba(59,130,246,0.18) 0%, transparent 55%),
+                radial-gradient(circle at 80% 20%, rgba(139,92,246,0.12) 0%, transparent 55%),
+                radial-gradient(circle at 50% 80%, rgba(59,130,246,0.08) 0%, transparent 55%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes morphBlob {
+            0%, 100% { border-radius: 40% 60% 60% 40% / 60% 30% 70% 40%; transform: translate(0,0) rotate(0deg); }
+            25% { border-radius: 60% 40% 30% 70% / 50% 60% 40% 50%; transform: translate(20px,-30px) rotate(90deg); }
+            50% { border-radius: 30% 70% 50% 50% / 40% 50% 60% 50%; transform: translate(-10px,20px) rotate(180deg); }
+            75% { border-radius: 50% 50% 40% 60% / 60% 40% 50% 50%; transform: translate(15px,-10px) rotate(270deg); }
+        }
+
+        .hero-blob {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle at 30% 30%, rgba(59,130,246,0.12), rgba(139,92,246,0.08));
+            border-radius: 50%;
+            filter: blur(40px);
+            animation: morphBlob 20s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .hero-blob:nth-child(2) {
+            right: -100px;
+            top: -50px;
+            width: 500px;
+            height: 500px;
+            animation-delay: -5s;
+            animation-direction: reverse;
+            background: radial-gradient(circle at 70% 70%, rgba(139,92,246,0.1), rgba(59,130,246,0.06));
+        }
+
+        .hero-blob:nth-child(3) {
+            left: 40%;
+            bottom: -100px;
+            width: 350px;
+            height: 350px;
+            animation-delay: -10s;
+            background: radial-gradient(circle at 50% 50%, rgba(59,130,246,0.08), rgba(139,92,246,0.04));
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding-top: 80px;
+            padding-bottom: 80px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.12);
+            padding: 8px 20px;
+            border-radius: var(--radius-full);
+            color: white;
+            font-size: 0.85rem;
+            margin-bottom: 32px;
+            animation: fadeUp 0.6s ease backwards;
+        }
+
+        .hero-badge-dot {
+            width: 8px;
+            height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+            animation: pulseDot 2s ease infinite;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0.6); }
+            50% { box-shadow: 0 0 0 8px rgba(34,197,94,0); }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 800;
+            color: white;
+            line-height: 1.08;
+            margin-bottom: 20px;
+            letter-spacing: -1.5px;
+            animation: fadeUp 0.6s ease 0.1s backwards;
+        }
+
+        .hero h1 .gradient-text {
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 1.8vw, 1.25rem);
+            color: rgba(255,255,255,0.65);
+            max-width: 580px;
+            margin: 0 auto 40px;
+            animation: fadeUp 0.6s ease 0.2s backwards;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeUp 0.6s ease 0.3s backwards;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all var(--transition);
+            cursor: pointer;
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: scale(0);
+            animation: rippleAnim 0.6s ease-out;
+            pointer-events: none;
+        }
+
+        @keyframes rippleAnim {
+            to { transform: scale(4); opacity: 0; }
+        }
+
+        .btn-primary {
+            background: var(--gradient-accent);
+            color: white;
+            box-shadow: 0 4px 20px rgba(59,130,246,0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(59,130,246,0.5);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .btn-outline:hover {
+            border-color: white;
+            background: rgba(255,255,255,0.08);
+            transform: translateY(-3px);
+        }
+
+        .btn-wa {
+            background: #25D366;
+            color: white;
+        }
+
+        .btn-wa:hover {
+            background: #20bd5a;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(37,211,102,0.4);
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 56px;
+            margin-top: 64px;
+            animation: fadeUp 0.6s ease 0.45s backwards;
+        }
+
+        .hero-stat {
+            text-align: center;
+            color: white;
+        }
+
+        .hero-stat-value {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+        }
+
+        .hero-stat-label {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.5);
+            margin-top: 6px;
+            font-weight: 400;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-scroll-indicator {
+            position: absolute;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255,255,255,0.4);
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            animation: fadeUp 0.6s ease 0.7s backwards;
+        }
+
+        .hero-scroll-mouse {
+            width: 24px;
+            height: 36px;
+            border: 2px solid rgba(255,255,255,0.25);
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .hero-scroll-mouse::after {
+            content: '';
+            position: absolute;
+            top: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 8px;
+            background: rgba(255,255,255,0.5);
+            border-radius: 2px;
+            animation: scrollWheel 1.5s ease infinite;
+        }
+
+        @keyframes scrollWheel {
+            0% { transform: translateX(-50%) translateY(0); opacity: 1; }
+            100% { transform: translateX(-50%) translateY(14px); opacity: 0; }
+        }
+
+        /* ===== SECTIONS ===== */
+        section { padding: 100px 0; }
+
+        .section-label {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 3.5vw, 2.75rem);
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+        }
+
+        .section-desc {
+            font-size: 1.05rem;
+            color: var(--text-light);
+            max-width: 600px;
+            line-height: 1.8;
+        }
+
+        .text-center { text-align: center; }
+        .mx-auto { margin-left: auto; margin-right: auto; }
+
+        .section-divider {
+            width: 60px;
+            height: 4px;
+            background: var(--gradient-accent);
+            border-radius: 4px;
+            margin: 20px auto 0;
+        }
+
+        /* ===== ABOUT ===== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+            margin-top: 48px;
+        }
+
+        .about-visual { position: relative; }
+
+        .about-image-box {
+            width: 100%;
+            aspect-ratio: 4/3;
+            border-radius: var(--radius);
+            background: var(--gradient-card);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .about-image-box::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(59,130,246,0.08), rgba(139,92,246,0.08));
+            z-index: 1;
+        }
+
+        .about-image-box span { position: relative; z-index: 2; }
+
+        .about-experience {
+            position: absolute;
+            bottom: -24px;
+            right: -24px;
+            background: var(--gradient-accent);
+            color: white;
+            padding: 20px 28px;
+            border-radius: var(--radius);
+            text-align: center;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .about-experience-value {
+            font-size: 2rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .about-experience-label {
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+
+        .about-text h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--text);
+        }
+
+        .about-text p {
+            color: var(--text-light);
+            margin-bottom: 16px;
+            line-height: 1.8;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .about-feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+
+        .about-feature-icon {
+            width: 28px;
+            height: 28px;
+            background: var(--gradient-card);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        /* ===== HOW IT WORKS ===== */
+        .how {
+            background: var(--bg-alt);
+        }
+
+        .how-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-top: 48px;
+            counter-reset: step;
+        }
+
+        .how-step {
+            text-align: center;
+            padding: 40px 32px;
+            border-radius: var(--radius);
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            position: relative;
+            transition: all var(--transition);
+        }
+
+        .how-step:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--accent);
+        }
+
+        .how-step-number {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 20px;
+            background: var(--gradient-accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: white;
+            box-shadow: 0 8px 20px rgba(59,130,246,0.25);
+        }
+
+        .how-step-icon {
+            font-size: 2rem;
+            margin-bottom: 16px;
+        }
+
+        .how-step h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        .how-step p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        .how-arrow {
+            position: absolute;
+            top: 50%;
+            right: -24px;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            z-index: 2;
+        }
+
+        .how-step:last-child .how-arrow { display: none; }
+
+        /* ===== SERVICES ===== */
+        .services { position: relative; }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+            margin-top: 48px;
+        }
+
+        .service-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            transition: all var(--transition);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-accent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--accent);
+        }
+
+        .service-card:hover::before { transform: scaleX(1); }
+
+        .service-card-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-card);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+
+        .service-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .service-card-tag {
+            display: inline-block;
+            margin-top: 16px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--accent);
+            opacity: 0;
+            transform: translateX(-8px);
+            transition: all var(--transition);
+        }
+
+        .service-card:hover .service-card-tag {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* ===== PRICING ===== */
+        .pricing {
+            background: var(--bg-alt);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+            margin-top: 48px;
+        }
+
+        .pricing-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 40px 32px;
+            text-align: center;
+            transition: all var(--transition);
+            position: relative;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .pricing-card.featured {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 1px var(--accent), var(--shadow-lg);
+            transform: scale(1.03);
+        }
+
+        .pricing-card.featured:hover { transform: scale(1.03) translateY(-8px); }
+
+        .pricing-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gradient-accent);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 16px;
+            border-radius: var(--radius-full);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .pricing-icon {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+
+        .pricing-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .pricing-card p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .pricing-price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .pricing-price span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--text-muted);
+        }
+
+        .pricing-duration {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        .pricing-features {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 28px;
+        }
+
+        .pricing-features li {
+            padding: 8px 0;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pricing-features li::before {
+            content: '✓';
+            width: 22px;
+            height: 22px;
+            background: rgba(59,130,246,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            color: var(--accent);
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .pricing-card .btn {
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* ===== WHY US ===== */
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+            margin-top: 48px;
+        }
+
+        .why-card {
+            text-align: center;
+            padding: 40px 24px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            transition: all var(--transition);
+        }
+
+        .why-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .why-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 20px;
+            background: var(--gradient-card);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+        }
+
+        .why-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        .why-card p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* ===== GALLERY ===== */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-top: 48px;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1;
+            border-radius: var(--radius-sm);
+            background: var(--gradient-card);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            transition: all var(--transition);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.03);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--accent);
+        }
+
+        .gallery-item:nth-child(1) { background: linear-gradient(135deg, #667eea22, #764ba222); }
+        .gallery-item:nth-child(2) { background: linear-gradient(135deg, #f093fb22, #f5576c22); }
+        .gallery-item:nth-child(3) { background: linear-gradient(135deg, #4facfe22, #00f2fe22); }
+        .gallery-item:nth-child(4) { background: linear-gradient(135deg, #43e97b22, #38f9d722); }
+        .gallery-item:nth-child(5) { background: linear-gradient(135deg, #fa709a22, #fee14022); }
+        .gallery-item:nth-child(6) { background: linear-gradient(135deg, #a18cd122, #fbc2eb22); }
+        .gallery-item:nth-child(7) { background: linear-gradient(135deg, #fccb9022, #d57eeb22); }
+        .gallery-item:nth-child(8) { background: linear-gradient(135deg, #e0c3fc22, #8ec5fc22); }
+
+        .gallery-item-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 12px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.6));
+            color: white;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-align: center;
+            transform: translateY(100%);
+            transition: transform var(--transition);
+        }
+
+        .gallery-item:hover .gallery-item-label { transform: translateY(0); }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials {
+            background: var(--gradient);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonials::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 30% 70%, rgba(59,130,246,0.12) 0%, transparent 50%),
+                radial-gradient(circle at 70% 30%, rgba(139,92,246,0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .testimonials .section-title,
+        .testimonials .section-label,
+        .testimonials .section-desc {
+            color: white;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonials .section-desc,
+        .testimonials .section-label { color: rgba(255,255,255,0.7) !important; }
+
+        .testimonial-slider {
+            margin-top: 48px;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .testimonial-track {
+            display: flex;
+            gap: 24px;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .testimonial-card {
+            min-width: calc(33.333% - 16px);
+            background: rgba(255,255,255,0.06);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: var(--radius);
+            padding: 32px;
+            transition: all var(--transition);
+            flex-shrink: 0;
+        }
+
+        .testimonial-card:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-4px);
+        }
+
+        .testimonial-stars {
+            color: #fbbf24;
+            font-size: 0.9rem;
+            margin-bottom: 16px;
+            letter-spacing: 2px;
+        }
+
+        .testimonial-text {
+            color: rgba(255,255,255,0.85);
+            font-style: italic;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .testimonial-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--gradient-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .testimonial-name {
+            font-weight: 600;
+            color: white;
+            font-size: 0.95rem;
+        }
+
+        .testimonial-location {
+            color: rgba(255,255,255,0.4);
+            font-size: 0.8rem;
+        }
+
+        .testimonial-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        .testimonial-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            cursor: pointer;
+            transition: all var(--transition);
+        }
+
+        .testimonial-dot.active {
+            background: white;
+            width: 32px;
+            border-radius: 5px;
+        }
+
+        .testimonial-nav {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            color: white;
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition);
+        }
+
+        .testimonial-nav:hover {
+            background: rgba(255,255,255,0.15);
+            border-color: rgba(255,255,255,0.3);
+        }
+
+        /* ===== FAQ ===== */
+        .faq-list {
+            max-width: 700px;
+            margin: 48px auto 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .faq-item {
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            transition: all var(--transition);
+        }
+
+        .faq-item:hover { border-color: var(--accent); }
+
+        .faq-question {
+            width: 100%;
+            padding: 20px 24px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text);
+            text-align: left;
+            font-family: inherit;
+            transition: color var(--transition);
+        }
+
+        .faq-question:hover { color: var(--accent); }
+
+        .faq-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--gradient-card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            transition: transform var(--transition);
+            flex-shrink: 0;
+            color: var(--accent);
+        }
+
+        .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 300px;
+        }
+
+        .faq-answer p {
+            padding: 0 24px 20px;
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        /* ===== CTA BANNER ===== */
+        .cta-banner {
+            background: var(--gradient);
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-banner::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 50%, rgba(59,130,246,0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(139,92,246,0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .cta-banner .container { position: relative; z-index: 1; }
+
+        .cta-banner h2 {
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            font-weight: 800;
+            color: white;
+            margin-bottom: 16px;
+        }
+
+        .cta-banner p {
+            color: rgba(255,255,255,0.7);
+            font-size: 1.1rem;
+            max-width: 500px;
+            margin: 0 auto 32px;
+        }
+
+        .cta-banner .btn {
+            font-size: 1.05rem;
+            padding: 16px 40px;
+        }
+
+        /* ===== CONTACT ===== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            margin-top: 48px;
+        }
+
+        .contact-form-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 40px;
+        }
+
+        .form-group { margin-bottom: 20px; }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+            font-family: inherit;
+            background: var(--bg);
+            color: var(--text);
+            transition: all var(--transition);
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(59,130,246,0.12);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--text-muted);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 16px;
+            background: var(--gradient-accent);
+            color: white;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59,130,246,0.35);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .contact-info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 20px;
+            border-radius: var(--radius-sm);
+            background: var(--bg-alt);
+            transition: all var(--transition);
+        }
+
+        .contact-info-item:hover { transform: translateX(6px); }
+
+        .contact-info-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--gradient-card);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .contact-info-item h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: var(--text);
+        }
+
+        .contact-info-item p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .contact-wa-card {
+            margin-top: 20px;
+            padding: 24px;
+            background: rgba(37,211,102,0.06);
+            border: 1px solid rgba(37,211,102,0.2);
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .contact-wa-card h4 {
+            font-size: 1rem;
+            color: var(--text);
+        }
+
+        .contact-wa-card p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* ===== MAP ===== */
+        .map-section { padding: 0 0 80px; }
+
+        .map-container {
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            height: 340px;
+            background: var(--bg-alt);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--gradient);
+            color: white;
+            padding: 64px 0 32px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+
+        .footer-brand .logo { margin-bottom: 16px; }
+
+        .footer-brand p {
+            color: rgba(255,255,255,0.5);
+            font-size: 0.9rem;
+            max-width: 320px;
+            line-height: 1.8;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.06);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            transition: all var(--transition);
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .footer-social a:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .footer h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .footer-links { list-style: none; }
+
+        .footer-links li { margin-bottom: 12px; }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.5);
+            font-size: 0.9rem;
+            transition: color var(--transition);
+        }
+
+        .footer-links a:hover { color: white; }
+
+        .footer-bottom {
+            padding-top: 32px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .footer-bottom p {
+            color: rgba(255,255,255,0.4);
+            font-size: 0.85rem;
+        }
+
+        /* ===== WHATSAPP FLOATING ===== */
+        .wa-float {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 56px;
+            height: 56px;
+            background: #25D366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            box-shadow: 0 4px 24px rgba(37,211,102,0.4);
+            z-index: 999;
+            transition: all var(--transition);
+            cursor: pointer;
+        }
+
+        .wa-float:hover {
+            transform: scale(1.1) translateY(-3px);
+            box-shadow: 0 8px 32px rgba(37,211,102,0.5);
+        }
+
+        .wa-float-tooltip {
+            position: absolute;
+            right: 64px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--card-bg);
+            color: var(--text);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            white-space: nowrap;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+            opacity: 0;
+            pointer-events: none;
+            transition: all var(--transition);
+        }
+
+        .wa-float:hover .wa-float-tooltip {
+            opacity: 1;
+            right: 72px;
+        }
+
+        /* ===== BACK TO TOP ===== */
+        .back-to-top {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            width: 44px;
+            height: 44px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            z-index: 999;
+            opacity: 0;
+            transform: translateY(20px) scale(0.8);
+            transition: all var(--transition);
+            pointer-events: none;
+            box-shadow: 0 4px 15px rgba(59,130,246,0.3);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+
+        .back-to-top:hover {
+            background: var(--accent-dark);
+            transform: translateY(-4px) scale(1.05);
+        }
+
+        /* ===== NOTIFICATION ===== */
+        .toast {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px 24px;
+            box-shadow: var(--shadow-xl);
+            z-index: 99999;
+            transform: translateX(120%);
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            max-width: 380px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .toast.show { transform: translateX(0); }
+
+        .toast-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .toast-title {
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+            color: var(--text);
+        }
+
+        .toast-desc {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        /* ===== REVEAL ANIMATION ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .about-grid { gap: 40px; }
+            .how-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+            .gallery-grid { grid-template-columns: repeat(4, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            header { padding: 14px 0; }
+            header.scrolled { padding: 8px 0; }
+
+            .nav-links {
+                position: fixed;
+                inset: 0;
+                background: rgba(15, 23, 42, 0.98);
+                backdrop-filter: blur(24px);
+                flex-direction: column;
+                justify-content: center;
+                gap: 28px;
+                font-size: 1.2rem;
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 0.4s ease;
+                z-index: 10000;
+            }
+
+            .nav-links.open {
+                opacity: 1;
+                pointer-events: auto;
+            }
+
+            .hamburger { display: flex; }
+
+            section { padding: 64px 0; }
+
+            .hero h1 { font-size: 2.2rem; }
+            .hero-stats { gap: 28px; flex-wrap: wrap; }
+            .hero-stat-value { font-size: 1.8rem; }
+
+            .about-grid { grid-template-columns: 1fr; gap: 32px; }
+            .about-experience { bottom: -16px; right: -16px; padding: 16px 20px; }
+            .about-experience-value { font-size: 1.5rem; }
+            .about-features { grid-template-columns: 1fr; }
+
+            .how-grid { grid-template-columns: 1fr; }
+            .how-arrow { display: none; }
+
+            .services-grid { grid-template-columns: 1fr; }
+
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+
+            .testimonial-card { min-width: calc(100% - 24px); }
+
+            .pricing-card.featured { transform: none; }
+            .pricing-card.featured:hover { transform: translateY(-8px); }
+
+            .contact-grid { grid-template-columns: 1fr; }
+            .contact-form-card { padding: 24px; }
+
+            .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+            .footer-bottom { flex-direction: column; text-align: center; }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 1.8rem; }
+            .hero-buttons .btn { width: 100%; justify-content: center; }
+            .container { padding: 0 16px; }
+            .gallery-grid { gap: 10px; }
+            .gallery-item { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-logo">M</div>
+        <div class="preloader-bar">
+            <div class="preloader-bar-fill" id="preloaderFill"></div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <a href="#" class="logo">
+                <div class="logo-icon">M</div>
+                MCO<span>Terapi</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">Tentang</a></li>
+                <li><a href="#services">Layanan</a></li>
+                <li><a href="#pricing">Harga</a></li>
+                <li><a href="#testimonials">Testimoni</a></li>
+                <li><a href="#contact" class="nav-cta">Hubungi Kami</a></li>
+            </ul>
+            <button class="dark-toggle" id="darkToggle" aria-label="Toggle dark mode">☀️</button>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <canvas class="hero-canvas" id="heroCanvas"></canvas>
+        <div class="hero-blob"></div>
+        <div class="hero-blob"></div>
+        <div class="hero-blob"></div>
+        <div class="container">
+            <div class="hero-badge">
+                <span class="hero-badge-dot"></span>
+                Siap membantu pemulihan Anda
+            </div>
+            <h1>Pulihkan Tubuh &amp; <span class="gradient-text">Pikiran Anda</span> Bersama Kami</h1>
+            <p>Layanan terapi profesional dengan terapis bersertifikat untuk membantu Anda mencapai kesehatan optimal dan kesejahteraan hidup yang lebih baik.</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn btn-primary">Booking Sekarang</a>
+                <a href="https://wa.me/6285710434188?text=Halo%20MCO%20Terapi%2C%20saya%20ingin%20konsultasi" target="_blank" rel="noopener" class="btn btn-wa">Chat WhatsApp</a>
+                <a href="#about" class="btn btn-outline">Pelajari Lebih</a>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-value" data-count="500">0</div>
+                    <div class="hero-stat-label">Klien Puas</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value" data-count="10">0</div>
+                    <div class="hero-stat-label">Tahun Pengalaman</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value" data-count="6">0</div>
+                    <div class="hero-stat-label">Layanan Unggulan</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value" data-count="98">0</div>
+                    <div class="hero-stat-label">Kepuasan Klien</div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll-indicator">
+            <div class="hero-scroll-mouse"></div>
+            <span>Scroll</span>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-label">Tentang Kami</span>
+                <h2 class="section-title">Komitmen Kami untuk <br>Kesehatan Anda</h2>
+                <p class="section-desc mx-auto">MCO Terapi hadir untuk memberikan layanan terapi terbaik dengan pendekatan personal dan profesional.</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="about-grid">
+                <div class="about-visual reveal">
+                    <div class="about-image-box"><span>🧘‍♀️</span></div>
+                    <div class="about-experience">
+                        <div class="about-experience-value">10+</div>
+                        <div class="about-experience-label">Tahun Pengalaman</div>
+                    </div>
+                </div>
+                <div class="about-text reveal">
+                    <h3>Mengapa Memilih MCO Terapi?</h3>
+                    <p>MCO Terapi adalah pusat layanan terapi profesional yang berdedikasi untuk membantu Anda mencapai kesehatan optimal. Dengan tim terapis berpengalaman dan bersertifikat, kami menyediakan berbagai layanan terapi yang disesuaikan dengan kebutuhan individual setiap klien.</p>
+                    <p>Kami percaya bahwa setiap orang berhak mendapatkan perawatan terbaik untuk tubuh dan pikiran mereka. Komitmen kami adalah memberikan layanan berkualitas tinggi dengan pendekatan yang personal dan profesional.</p>
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <span class="about-feature-icon">✓</span>
+                            Terapis Bersertifikat &amp; Berpengalaman
+                        </div>
+                        <div class="about-feature">
+                            <span class="about-feature-icon">✓</span>
+                            Peralatan Steril &amp; Higienis
+                        </div>
+                        <div class="about-feature">
+                            <span class="about-feature-icon">✓</span>
+                            Harga Terjangkau &amp; Transparan
+                        </div>
+                        <div class="about-feature">
+                            <span class="about-feature-icon">✓</span>
+                            Jadwal Fleksibel
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-label">Cara Kerja</span>
+                <h2 class="section-title">Bagaimana Cara <br>Booking?</h2>
+                <p class="section-desc mx-auto">Proses mudah dan cepat, Anda bisa booking dalam hitungan menit.</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="how-grid">
+                <div class="how-step reveal">
+                    <div class="how-step-number">1</div>
+                    <div class="how-step-icon">📞</div>
+                    <h3>Hubungi Kami</h3>
+                    <p>Hubungi melalui WhatsApp, telepon, atau isi form kontak di website kami. Tim kami siap membantu Anda.</p>
+                    <span class="how-arrow">→</span>
+                </div>
+                <div class="how-step reveal reveal-delay-1">
+                    <div class="how-step-number">2</div>
+                    <div class="how-step-icon">📋</div>
+                    <h3>Konsultasi Kebutuhan</h3>
+                    <p>Kami akan mendengarkan keluhan Anda dan merekomendasikan jenis terapi yang paling sesuai dengan kondisi Anda.</p>
+                    <span class="how-arrow">→</span>
+                </div>
+                <div class="how-step reveal reveal-delay-2">
+                    <div class="how-step-number">3</div>
+                    <div class="how-step-icon">💆‍♂️</div>
+                    <h3>Nikmati Terapi</h3>
+                    <p>Datang ke tempat kami atau nikmati layanan home service. Terapis profesional siap memulihkan kesehatan Anda.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-label">Layanan Kami</span>
+                <h2 class="section-title">Solusi Terapi Lengkap <br>untuk Anda</h2>
+                <p class="section-desc mx-auto">Kami menyediakan berbagai layanan terapi yang dirancang untuk memenuhi kebutuhan kesehatan Anda.</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="services-grid">
+                <div class="service-card reveal">
+                    <div class="service-card-icon">💆‍♀️</div>
+                    <h3>Terapi Pijat Tradisional</h3>
+                    <p>Pijat tradisional untuk meredakan ketegangan otot, meningkatkan sirkulasi darah, dan memberikan relaksasi mendalam bagi tubuh Anda.</p>
+                    <span class="service-card-tag">Selengkapnya →</span>
+                </div>
+                <div class="service-card reveal reveal-delay-1">
+                    <div class="service-card-icon">🦴</div>
+                    <h3>Terapi Tulang &amp; Sendi</h3>
+                    <p>Perawatan khusus untuk masalah tulang belakang, sendi, dan gangguan muskuloskeletal dengan teknik profesional yang aman dan efektif.</p>
+                    <span class="service-card-tag">Selengkapnya →</span>
+                </div>
+                <div class="service-card reveal reveal-delay-2">
+                    <div class="service-card-icon">🧘‍♂️</div>
+                    <h3>Terapi Relaksasi</h3>
+                    <p>Teknik relaksasi mendalam untuk mengurangi stres, kecemasan, dan meningkatkan kualitas tidur Anda secara signifikan.</p>
+                    <span class="service-card-tag">Selengkapnya →</span>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-card-icon">🏃‍♀️</div>
+                    <h3>Terapi Pemulihan Cedera</h3>
+                    <p>Program rehabilitasi untuk pemulihan cedera olahraga, pasca operasi, atau kecelakaan dengan pendampingan ahli terapi.</p>
+                    <span class="service-card-tag">Selengkapnya →</span>
+                </div>
+                <div class="service-card reveal reveal-delay-1">
+                    <div class="service-card-icon">🌿</div>
+                    <h3>Terapi Herbal</h3>
+                    <p>Perawatan alami menggunakan bahan-bahan herbal tradisional berkualitas tinggi untuk mendukung proses penyembuhan tubuh.</p>
+                    <span class="service-card-tag">Selengkapnya →</span>
+                </div>
+                <div class="service-card reveal reveal-delay-2">
+                    <div class="service-card-icon">🏠</div>
+                    <h3>Terapi Panggilan (Home Service)</h3>
+                    <p>Layanan terapi ke rumah Anda untuk kenyamanan maksimal tanpa perlu bepergian keluar. Tersedia untuk area Jakarta &amp; sekitarnya.</p>
+                    <span class="service-card-tag">Selengkapnya →</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-label">Harga</span>
+                <h2 class="section-title">Paket Terapi Kami</h2>
+                <p class="section-desc mx-auto">Harga terjangkau dengan kualitas pelayanan terbaik untuk setiap sesi terapi.</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card reveal">
+                    <div class="pricing-icon">💆</div>
+                    <h3>Paket Basic</h3>
+                    <p>Cocok untuk pemula atau satu kali terapi</p>
+                    <div class="pricing-price">Rp150K <span>/ sesi</span></div>
+                    <div class="pricing-duration">60 menit</div>
+                    <ul class="pricing-features">
+                        <li>1 sesi terapi pilihan</li>
+                        <li>Konsultasi awal gratis</li>
+                        <li>Terapis bersertifikat</li>
+                        <li>Ruangan nyaman &amp; higienis</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary">Booking Sekarang</a>
+                </div>
+                <div class="pricing-card featured reveal reveal-delay-1">
+                    <div class="pricing-badge">Terpopuler</div>
+                    <div class="pricing-icon">🌟</div>
+                    <h3>Paket Regular</h3>
+                    <p>Untuk perawatan rutin mingguan</p>
+                    <div class="pricing-price">Rp400K <span>/ bulan</span></div>
+                    <div class="pricing-duration">4 sesi (60 menit/sesi)</div>
+                    <ul class="pricing-features">
+                        <li>4 sesi terapi per bulan</li>
+                        <li>Konsultasi awal gratis</li>
+                        <li>Diskon 15% untuk produk herbal</li>
+                        <li>Prioritas booking</li>
+                        <li>Terapis tetap (langganan)</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary">Booking Sekarang</a>
+                </div>
+                <div class="pricing-card reveal reveal-delay-2">
+                    <div class="pricing-icon">👑</div>
+                    <h3>Paket Premium</h3>
+                    <p>Untuk perawatan maksimal &amp; home service</p>
+                    <div class="pricing-price">Rp1,2Jt <span>/ bulan</span></div>
+                    <div class="pricing-duration">8 sesi (90 menit/sesi)</div>
+                    <ul class="pricing-features">
+                        <li>8 sesi terapi per bulan</li>
+                        <li>Home service gratis</li>
+                        <li>Diskon 25% untuk produk herbal</li>
+                        <li>Prioritas booking &amp; reschedule</li>
+                        <li>Terapis senior</li>
+                        <li>Free 1 sesi konsultasi gizi</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary">Booking Sekarang</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us -->
+    <section id="why">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-label">Keunggulan</span>
+                <h2 class="section-title">Mengapa Memilih <br>MCO Terapi?</h2>
+                <p class="section-desc mx-auto">Kami berkomitmen memberikan pelayanan terbaik dengan standar kualitas tertinggi.</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="why-grid">
+                <div class="why-card reveal">
+                    <div class="why-icon">⭐</div>
+                    <h3>Terapis Profesional</h3>
+                    <p>Tim terapis kami bersertifikat resmi dan memiliki pengalaman bertahun-tahun di bidangnya.</p>
+                </div>
+                <div class="why-card reveal reveal-delay-1">
+                    <div class="why-icon">💯</div>
+                    <h3>Kualitas Terjamin</h3>
+                    <p>Setiap sesi terapi menggunakan standar tinggi dengan peralatan yang bersih dan higienis.</p>
+                </div>
+                <div class="why-card reveal reveal-delay-2">
+                    <div class="why-icon">💰</div>
+                    <h3>Harga Terjangkau</h3>
+                    <p>Tarif kompetitif dengan kualitas premium. Transparan tanpa biaya tersembunyi.</p>
+                </div>
+                <div class="why-card reveal reveal-delay-3">
+                    <div class="why-icon">🕐</div>
+                    <h3>Fleksibel &amp; Mudah</h3>
+                    <p>Jadwal layanan yang fleksibel dan proses booking yang mudah melalui WhatsApp atau telepon.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="services" id="gallery">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-label">Galeri</span>
+                <h2 class="section-title">Suasana &amp; Fasilitas Kami</h2>
+                <p class="section-desc mx-auto">Kenyamanan dan kebersihan adalah prioritas kami untuk pengalaman terapi terbaik.</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item reveal">🛋️
+                    <div class="gallery-item-label">Ruang Terapi Utama</div>
+                </div>
+                <div class="gallery-item reveal reveal-delay-1">🌿
+                    <div class="gallery-item-label">Area Herbal</div>
+                </div>
+                <div class="gallery-item reveal reveal-delay-2">💆
+                    <div class="gallery-item-label">Ruang Pijat</div>
+                </div>
+                <div class="gallery-item reveal reveal-delay-3">🧘
+                    <div class="gallery-item-label">Area Relaksasi</div>
+                </div>
+                <div class="gallery-item reveal">🕯️
+                    <div class="gallery-item-label">Ruang Aromaterapi</div>
+                </div>
+                <div class="gallery-item reveal reveal-delay-1">🚿
+                    <div class="gallery-item-label">Fasilitas Billik</div>
+                </div>
+                <div class="gallery-item reveal reveal-delay-2">🏠
+                    <div class="gallery-item-label">Ruang Terapi VIP</div>
+                </div>
+                <div class="gallery-item reveal reveal-delay-3">🌺
+                    <div class="gallery-item-label">Taman &amp; Area Tunggu</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-label">Testimoni</span>
+                <h2 class="section-title">Apa Kata Klien Kami</h2>
+                <p class="section-desc mx-auto">Kepercayaan dan kepuasan klien adalah prioritas utama kami.</p>
+            </div>
+            <div class="testimonial-slider reveal">
+                <div class="testimonial-track" id="testimonialTrack">
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">★★★★★</div>
+                        <p class="testimonial-text">"Setelah beberapa sesi di MCO Terapi, nyeri punggung saya yang sudah bertahun-tahun akhirnya mereda. Terapisnya sangat profesional dan ramah!"</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar">S</div>
+                            <div>
+                                <div class="testimonial-name">Ibu Sari</div>
+                                <div class="testimonial-location">Jakarta</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">★★★★★</div>
+                        <p class="testimonial-text">"Pelayanan luar biasa, tempatnya nyaman, dan terapisnya sangat ramah. Saya jadi langganan rutin setiap minggu. Sangat recommended!"</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar">B</div>
+                            <div>
+                                <div class="testimonial-name">Bapak Budi</div>
+                                <div class="testimonial-location">Bekasi</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">★★★★★</div>
+                        <p class="testimonial-text">"Terapi panggilannya sangat membantu. Tidak perlu keluar rumah, kualitas tetap terjaga. Terapis datang tepat waktu. Sangat puas!"</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar">A</div>
+                            <div>
+                                <div class="testimonial-name">Ibu Ani</div>
+                                <div class="testimonial-location">Depok</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">★★★★★</div>
+                        <p class="testimonial-text">"Terapisnya sangat ahli di bidangnya. Saya datang dengan keluhan sakit leher, setelah 3 sesi sudah jauh lebih baik. Terima kasih MCO Terapi!"</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar">R</div>
+                            <div>
+                                <div class="testimonial-name">Bapak Rudi</div>
+                                <div class="testimonial-location">Tangerang</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">★★★★★</div>
+                        <p class="testimonial-text">"Suasana klinik sangat nyaman, bersih, dan wangi. Dari awal datang sampai selesai pelayanannya excellent. Pasti balik lagi!"</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar">D</div>
+                            <div>
+                                <div class="testimonial-name">Ibu Dewi</div>
+                                <div class="testimonial-location">Jakarta Selatan</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-controls">
+                <button class="testimonial-nav" id="prevTestimonial">←</button>
+                <div id="testimonialDots"></div>
+                <button class="testimonial-nav" id="nextTestimonial">→</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-label">FAQ</span>
+                <h2 class="section-title">Pertanyaan Umum</h2>
+                <p class="section-desc mx-auto">Temukan jawaban untuk pertanyaan yang sering diajukan.</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="faq-list reveal">
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Apakah saya perlu membawa perlengkapan sendiri?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Tidak perlu. Kami menyediakan handuk bersih, perlengkapan mandi, dan alat terapi yang sudah steril. Anda cukup datang dengan pakaian yang nyaman.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                                        Berapa lama durasi setiap sesi terapi?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Durasi sesi bervariasi tergantung jenis terapi, mulai dari 60 menit untuk terapi standar hingga 90 menit untuk paket premium. Tim kami akan menyesuaikan dengan kebutuhan Anda.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Apakah tersedia layanan home service?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Ya, kami menyediakan layanan terapi panggilan ke rumah untuk area Jakarta, Bekasi, Depok, Tangerang, dan sekitarnya. Ada tambahan biaya transportasi sesuai lokasi.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Bagaimana cara pembayaran?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Kami menerima pembayaran tunai, transfer bank (BCA, Mandiri, BNI), dan e-wallet (GoPay, OVO, Dana). Pembayaran dilakukan setelah sesi terapi selesai.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Apakah bisa reschedule atau cancel booking?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Tentu bisa. Anda dapat mereschedule atau membatalkan booking minimal 2 jam sebelum sesi dimulai tanpa dikenakan biaya. Hubungi kami melalui WhatsApp untuk perubahan jadwal.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="cta-banner">
+        <div class="container">
+            <h2>Siap Pulihkan Kesehatan Anda?</h2>
+            <p>Jangan tunda lagi. Booking sekarang dan rasakan manfaat terapi profesional.</p>
+            <a href="#contact" class="btn btn-primary">Booking Sekarang</a>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-label">Kontak</span>
+                <h2 class="section-title">Hubungi Kami</h2>
+                <p class="section-desc mx-auto">Silakan isi form di bawah atau hubungi kami langsung untuk booking dan konsultasi.</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-form-card reveal">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="nama">Nama Lengkap</label>
+                            <input type="text" id="nama" name="nama" required placeholder="Masukkan nama Anda">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="contoh@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="telepon">Nomor Telepon / WhatsApp</label>
+                            <input type="tel" id="telepon" name="telepon" required placeholder="08xxxxxxxxxx">
+                        </div>
+                        <div class="form-group">
+                            <label for="layanan">Layanan yang Diinginkan</label>
+                            <select id="layanan" name="layanan">
+                                <option value="">Pilih layanan...</option>
+                                <option value="Pijat Tradisional">Terapi Pijat Tradisional</option>
+                                <option value="Tulang & Sendi">Terapi Tulang &amp; Sendi</option>
+                                <option value="Relaksasi">Terapi Relaksasi</option>
+                                <option value="Pemulihan Cedera">Terapi Pemulihan Cedera</option>
+                                <option value="Herbal">Terapi Herbal</option>
+                                <option value="Home Service">Terapi Panggilan (Home Service)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="pesan">Pesan / Keluhan</label>
+                            <textarea id="pesan" name="pesan" required placeholder="Ceritakan keluhan atau kondisi yang Anda alami..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit" id="submitBtn">Kirim Pesan</button>
+                    </form>
+                </div>
+                <div class="reveal">
+                    <div class="contact-info-list">
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon">📍</div>
+                            <div>
+                                <h4>Alamat</h4>
+                                <p>Dusun Serang No.86, RT.012/RW.006<br>Mekarjaya, Purwasari, Karawang<br>Jawa Barat 41377</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon">📞</div>
+                            <div>
+                                <h4>Telepon</h4>
+                                <p>+62 857-1043-4188</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon">✉️</div>
+                            <div>
+                                <h4>Email</h4>
+                                <p>zammal252009@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon">🕒</div>
+                            <div>
+                                <h4>Jam Operasional</h4>
+                                <p>Senin - Sabtu: 08.00 - 21.00<br>Minggu: 09.00 - 18.00</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-wa-card">
+                        <div>
+                            <h4>💬 Langsung chat WhatsApp</h4>
+                            <p>Respon cepat dalam 5 menit</p>
+                        </div>
+                        <a href="https://wa.me/6285710434188?text=Halo%20MCO%20Terapi%2C%20saya%20ingin%20konsultasi" target="_blank" rel="noopener" class="btn btn-wa" style="flex-shrink:0;">Chat WA</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map -->
+    <section class="map-section">
+        <div class="container reveal">
+            <div class="map-container">
+                <iframe
+                    src="https://www.google.com/maps?q=Dusun+Serang+No.86+RT.012%2FRW.006+Mekarjaya+Purwasari+Karawang&output=embed"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    title="Lokasi MCO Terapi"
+                ></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <div class="logo-icon">M</div>
+                        MCO<span>Terapi</span>
+                    </a>
+                    <p>Pusat layanan terapi profesional yang berdedikasi untuk membantu Anda mencapai kesehatan optimal dan kesejahteraan hidup yang lebih baik.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Instagram">📷</a>
+                        <a href="#" aria-label="Facebook">👍</a>
+                        <a href="#" aria-label="YouTube">▶️</a>
+                        <a href="#" aria-label="TikTok">🎵</a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Layanan</h4>
+                    <ul class="footer-links">
+                        <li><a href="#services">Pijat Tradisional</a></li>
+                        <li><a href="#services">Tulang &amp; Sendi</a></li>
+                        <li><a href="#services">Terapi Relaksasi</a></li>
+                        <li><a href="#services">Pemulihan Cedera</a></li>
+                        <li><a href="#services">Terapi Herbal</a></li>
+                        <li><a href="#services">Home Service</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Navigasi</h4>
+                    <ul class="footer-links">
+                        <li><a href="#about">Tentang</a></li>
+                        <li><a href="#services">Layanan</a></li>
+                        <li><a href="#pricing">Harga</a></li>
+                        <li><a href="#testimonials">Testimoni</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#contact">Kontak</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Kontak</h4>
+                    <ul class="footer-links">
+                        <li><a href="tel:+6285710434188">+62 857-1043-4188</a></li>
+                        <li><a href="mailto:zammal252009@gmail.com">zammal252009@gmail.com</a></li>
+                        <li><a href="#">Sen-Sab 08.00-21.00</a></li>
+                        <li><a href="#">Minggu 09.00-18.00</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 <strong>MCO Terapi</strong>. All rights reserved.</p>
+                <p>Made dengan ❤️ untuk kesehatan Anda</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/6285710434188?text=Halo%20MCO%20Terapi%2C%20saya%20ingin%20konsultasi" target="_blank" rel="noopener" class="wa-float" aria-label="Chat WhatsApp">
+        💬
+        <span class="wa-float-tooltip">Chat WhatsApp</span>
+    </a>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <span class="toast-icon">✅</span>
+        <div>
+            <div class="toast-title" id="toastTitle">Pesan Terkirim!</div>
+            <div class="toast-desc" id="toastDesc">Terima kasih, tim kami akan segera menghubungi Anda.</div>
+        </div>
+    </div>
+
+    <script>
+        // ===== PRELOADER =====
+        const preloader = document.getElementById('preloader');
+        const preloaderFill = document.getElementById('preloaderFill');
+        let progress = 0;
+        const preloaderInterval = setInterval(() => {
+            progress += Math.random() * 20;
+            if (progress >= 100) {
+                progress = 100;
+                clearInterval(preloaderInterval);
+                setTimeout(() => preloader.classList.add('hidden'), 400);
+            }
+            preloaderFill.style.width = progress + '%';
+        }, 150);
+
+        // ===== HEADER SCROLL =====
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            header.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // ===== DARK MODE =====
+        const darkToggle = document.getElementById('darkToggle');
+        let isDark = document.cookie.includes('darkMode=true');
+        if (isDark) {
+            document.documentElement.classList.add('dark-mode');
+            darkToggle.textContent = '🌙';
+        }
+        darkToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark-mode');
+            isDark = !isDark;
+            darkToggle.textContent = isDark ? '🌙' : '☀️';
+            document.cookie = 'darkMode=' + isDark + ';path=/;max-age=31536000';
+        });
+
+        // ===== HAMBURGER =====
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('open');
+        });
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('open');
+            });
+        });
+
+        // ===== SMOOTH SCROLL =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                const target = document.querySelector(targetId);
+                if (target) {
+                    e.preventDefault();
+                    const offset = 80;
+                    const pos = target.getBoundingClientRect().top + window.scrollY - offset;
+                    window.scrollTo({ top: pos, behavior: 'smooth' });
+                }
+            });
+        });
+
+        // ===== BACK TO TOP =====
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            backToTop.classList.toggle('visible', window.scrollY > 400);
+        });
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // ===== REVEAL ON SCROLL =====
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // ===== COUNT UP ANIMATION =====
+        const statValues = document.querySelectorAll('.hero-stat-value[data-count]');
+        const countObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const target = parseInt(el.dataset.count);
+                    let current = 0;
+                    const step = Math.max(1, Math.floor(target / 50));
+                    const interval = setInterval(() => {
+                        current += step;
+                        if (current >= target) {
+                            current = target;
+                            clearInterval(interval);
+                        }
+                        el.textContent = current + (target === 98 ? '%' : '+');
+                    }, 30);
+                    countObserver.unobserve(el);
+                }
+            });
+        }, { threshold: 0.5 });
+        statValues.forEach(el => countObserver.observe(el));
+
+        // ===== TESTIMONIAL SLIDER =====
+        const track = document.getElementById('testimonialTrack');
+        const dotsContainer = document.getElementById('testimonialDots');
+        const prevBtn = document.getElementById('prevTestimonial');
+        const nextBtn = document.getElementById('nextTestimonial');
+        const cards = track.querySelectorAll('.testimonial-card');
+        let currentSlide = 0;
+        let cardsPerView = window.innerWidth < 768 ? 1 : (window.innerWidth < 1024 ? 2 : 3);
+        const totalSlides = Math.ceil(cards.length / cardsPerView);
+
+        function updateSlider() {
+            const cardWidth = cards[0].offsetWidth + 24;
+            track.style.transform = `translateX(-${currentSlide * cardWidth * cardsPerView}px)`;
+            document.querySelectorAll('.testimonial-dot').forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentSlide);
+            });
+        }
+
+        function createDots() {
+            dotsContainer.innerHTML = '';
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('button');
+                dot.className = 'testimonial-dot' + (i === 0 ? ' active' : '');
+                dot.addEventListener('click', () => {
+                    currentSlide = i;
+                    updateSlider();
+                });
+                dotsContainer.appendChild(dot);
+            }
+        }
+
+        prevBtn.addEventListener('click', () => {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateSlider();
+        });
+
+        nextBtn.addEventListener('click', () => {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateSlider();
+        });
+
+        let autoSlide = setInterval(() => {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateSlider();
+        }, 5000);
+
+        track.addEventListener('mouseenter', () => clearInterval(autoSlide));
+        track.addEventListener('mouseleave', () => {
+            clearInterval(autoSlide);
+            autoSlide = setInterval(() => {
+                currentSlide = (currentSlide + 1) % totalSlides;
+                updateSlider();
+            }, 5000);
+        });
+
+        window.addEventListener('resize', () => {
+            const newCardsPerView = window.innerWidth < 768 ? 1 : (window.innerWidth < 1024 ? 2 : 3);
+            if (newCardsPerView !== cardsPerView) {
+                cardsPerView = newCardsPerView;
+                currentSlide = 0;
+                createDots();
+                updateSlider();
+            }
+        });
+
+        createDots();
+        updateSlider();
+
+        // ===== FAQ ACCORDION =====
+        document.querySelectorAll('.faq-question').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const item = btn.parentElement;
+                const isOpen = item.classList.contains('open');
+                document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+                if (!isOpen) item.classList.add('open');
+            });
+        });
+
+        // ===== BUTTON RIPPLE =====
+        document.querySelectorAll('.btn, .btn-submit').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                const rect = this.getBoundingClientRect();
+                const ripple = document.createElement('span');
+                ripple.className = 'btn-ripple';
+                const size = Math.max(rect.width, rect.height);
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+                ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+                this.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // ===== CONTACT FORM =====
+        const contactForm = document.getElementById('contactForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const toast = document.getElementById('toast');
+        const toastTitle = document.getElementById('toastTitle');
+        const toastDesc = document.getElementById('toastDesc');
+        let toastTimer;
+
+        function showToast(title, desc) {
+            clearTimeout(toastTimer);
+            toastTitle.textContent = title;
+            toastDesc.textContent = desc;
+            toast.classList.add('show');
+            toastTimer = setTimeout(() => toast.classList.remove('show'), 5000);
+        }
+
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nama = document.getElementById('nama').value;
+            const telepon = document.getElementById('telepon').value;
+            const pesan = document.getElementById('pesan').value;
+            const layanan = document.getElementById('layanan').value;
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Mengirim...';
+
+            const waText = encodeURIComponent(
+                `Halo MCO Terapi, saya ${nama} (${telepon}).\n\nLayanan: ${layanan || 'Belum dipilih'}\nPesan: ${pesan}`
+            );
+            const waUrl = `https://wa.me/6285710434188?text=${waText}`;
+
+            setTimeout(() => {
+                showToast(
+                    'Terima kasih ' + nama + '!',
+                    'Pesan Anda telah terkirim. Tim kami akan segera menghubungi Anda melalui WhatsApp.'
+                );
+                window.open(waUrl, '_blank');
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Kirim Pesan';
+                this.reset();
+            }, 800);
+        });
+
+        // ===== HERO CANVAS ANIMATION =====
+        const canvas = document.getElementById('heroCanvas');
+        const ctx = canvas.getContext('2d');
+        let animFrame;
+
+        function resizeCanvas() {
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        const particles_canvas = [];
+        for (let i = 0; i < 60; i++) {
+            particles_canvas.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                vx: (Math.random() - 0.5) * 0.4,
+                vy: (Math.random() - 0.5) * 0.4,
+                r: Math.random() * 2 + 0.5,
+                alpha: Math.random() * 0.4 + 0.1
+            });
+        }
+
+        function drawParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles_canvas.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                if (p.x < 0) p.x = canvas.width;
+                if (p.x > canvas.width) p.x = 0;
+                if (p.y < 0) p.y = canvas.height;
+                if (p.y > canvas.height) p.y = 0;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255,255,255,${p.alpha})`;
+                ctx.fill();
+            });
+
+            // Draw connections
+            for (let i = 0; i < particles_canvas.length; i++) {
+                for (let j = i + 1; j < particles_canvas.length; j++) {
+                    const dx = particles_canvas[i].x - particles_canvas[j].x;
+                    const dy = particles_canvas[i].y - particles_canvas[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 120) {
+                        ctx.beginPath();
+                        ctx.moveTo(particles_canvas[i].x, particles_canvas[i].y);
+                        ctx.lineTo(particles_canvas[j].x, particles_canvas[j].y);
+                        ctx.strokeStyle = `rgba(255,255,255,${0.08 * (1 - dist / 120)})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.stroke();
+                    }
+                }
+            }
+            animFrame = requestAnimationFrame(drawParticles);
+        }
+        drawParticles();
+    </script>
+</body>
+</html>
